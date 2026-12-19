@@ -1,0 +1,8 @@
+.git
+.gitignore
+node_modules
+.env
+aws
+awscliv2.zip
+webhook-test.txt
+README.md

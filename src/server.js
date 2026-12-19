@@ -59,9 +59,11 @@ app.delete("/tasks/:id", (req, res) => {
     tasks = tasks.filter(t => t.id !== Number(req.params.id));
     res.json({ message: "Task deleted" });
 });
+// Start the server only when this file is run directly
+if (require.main === module) {
+    app.listen(PORT, "0.0.0.0", () => {
+        console.log(`TaskFlow running on port ${PORT}`);
+    });
+}
 
-// Start the server
-app.listen(PORT, "0.0.0.0", () => {
-    console.log(`TaskFlow running on port ${PORT}`);
-});
-
+module.exports = app;
