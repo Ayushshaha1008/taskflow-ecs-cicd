@@ -3,6 +3,13 @@ pipeline{
     agent any
 
     stages {
+	stage("Package Installation")
+	{
+	    steps {
+		
+		sh 'npm ci'
+	    }
+	}
 
         stage("Test")
         {
